@@ -49,7 +49,7 @@ function setCategory(id,el){activeCategory=id;document.querySelectorAll('.chip')
 function renderProducts(){
  const q=document.getElementById('search').value.trim().toLowerCase();
  const list=products.filter(p=>(activeCategory==='all'||p.category_id===activeCategory)&&(!q||p.name.toLowerCase().includes(q)));
- document.getElementById('productGrid').innerHTML=list.length?list.map(p=>'<article class="product"><div class="photo">'+(p.image_url?'<img src="'+esc(p.image_url)+'" style="width:100%;height:100%;object-fit:cover">':(p.pricing_mode==='quote'?'🎂':'🍪'))+'</div><div class="pbody"><h3>'+esc(p.name)+'</h3><div class="desc">'+esc(p.description||'تهیه‌شده به‌صورت خانگی و تازه')+'</div><div class="price">'+(p.price!==null?money(p.price)+' / '+esc(p.unit_label):'قیمت پس از هماهنگی')+'</div><button class="add" onclick="addToCart(\''+p.id+'\')">افزودن به سبد</button></div></article>').join(''):'<div class="empty">محصولی با این مشخصات پیدا نشد.</div>';
+ document.getElementById('productGrid').innerHTML=list.length?list.map(p=>'<article class="product"><div class="photo">'+(p.image_url?'<img src="'+esc(p.image_url)+'" style="width:100%;height:100%;object-fit:cover">':(p.pricing_mode==='quote'?'🎂':'🍪'))+'</div><div class="pbody"><h3>'+esc(p.name)+'</h3><div class="desc">'+esc(p.description||'تهیه‌شده به‌صورت خانگی و تازه')+'</div><div class="price">'+(p.price!==null&&!p.requires_quote?money(p.price)+' / '+esc(p.unit_label):'قیمت پس از هماهنگی')+'</div><button class="add" onclick="addToCart(\''+p.id+'\')">افزودن به سبد</button></div></article>').join(''):'<div class="empty">محصولی با این مشخصات پیدا نشد.</div>';
 }
 function quantityStep(p){return p?.pricing_mode==='per_kg'?0.5:1}
 function addToCart(id){const p=products.find(x=>x.id===id);if(!p)return;cart[id]=Number(((cart[id]||0)===0?Number(p.minimum_quantity||1):(cart[id]+quantityStep(p))).toFixed(3));updateCart();toast('به سبد سفارش اضافه شد')}
@@ -58,8 +58,8 @@ function openCart(){drawCart();document.getElementById('cartOverlay').classList.
 function closeCart(){document.getElementById('cartOverlay').classList.remove('show')}
 function drawCart(){
  const entries=Object.entries(cart).filter(([id,q])=>q>0);
- document.getElementById('cartLines').innerHTML=entries.length?entries.map(([id,q])=>{const p=products.find(x=>x.id===id);return '<div class="cartline"><div><b>'+esc(p.name)+'</b><div class="note">'+(p.price!==null?money(p.price)+' / '+esc(p.unit_label):'قیمت پس از هماهنگی')+'</div></div><div class="qty"><button onclick="changeQty(\''+id+'\',-1)">−</button><b>'+new Intl.NumberFormat('fa-IR',{maximumFractionDigits:3}).format(q)+'</b><button onclick="changeQty(\''+id+'\',1)">+</button></div></div>'}).join(''):'<div class="empty">سبد سفارش خالی است.</div>';
- const total=entries.reduce((sum,[id,q])=>{const p=products.find(x=>x.id===id);return sum+(p.price===null?0:Number(p.price)*q)},0);
+ document.getElementById('cartLines').innerHTML=entries.length?entries.map(([id,q])=>{const p=products.find(x=>x.id===id);return '<div class="cartline"><div><b>'+esc(p.name)+'</b><div class="note">'+(p.price!==null&&!p.requires_quote?money(p.price)+' / '+esc(p.unit_label):'قیمت پس از هماهنگی')+'</div></div><div class="qty"><button onclick="changeQty(\''+id+'\',-1)">−</button><b>'+new Intl.NumberFormat('fa-IR',{maximumFractionDigits:3}).format(q)+'</b><button onclick="changeQty(\''+id+'\',1)">+</button></div></div>'}).join(''):'<div class="empty">سبد سفارش خالی است.</div>';
+ const total=entries.reduce((sum,[id,q])=>{const p=products.find(x=>x.id===id);return sum+(p.price===null||p.requires_quote?0:Number(p.price)*q)},0);
  document.getElementById('cartTotal').textContent=money(total);
 }
 function changeQty(id,n){const p=products.find(x=>x.id===id);if(!p)return;const min=Number(p.minimum_quantity||1),step=quantityStep(p),next=Number(((cart[id]||min)+n*step).toFixed(3));if(next<min)delete cart[id];else cart[id]=next;updateCart();drawCart()}
