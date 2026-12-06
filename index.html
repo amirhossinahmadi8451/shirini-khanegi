@@ -22,13 +22,26 @@
 <h3>اطلاعات تحویل</h3><div class="row2"><div class="field"><label>نام و نام خانوادگی *</label><input id="customerName" maxlength="120" autocomplete="name" placeholder="نام شما"></div><div class="field"><label>شماره تماس *</label><input id="customerPhone" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="09xxxxxxxxx"></div></div>
 <div class="field"><label>روش دریافت</label><select id="fulfillment" onchange="toggleAddress()"><option value="pickup">تحویل حضوری</option><option value="local_delivery">ارسال داخل شهر</option></select></div>
 <div class="field" id="addressField" style="display:none"><label>آدرس تحویل *</label><textarea id="deliveryAddress" autocomplete="street-address" placeholder="آدرس کامل"></textarea></div>
-<details style="margin:10px 0 14px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff"><summary style="cursor:pointer;font-size:13px;font-weight:700;color:var(--muted)">زمان تحویل یا توضیح اضافه (اختیاری)</summary><div class="field"><label>تاریخ موردنظر</label><input id="requestedDate" type="date"></div><div class="field"><label>توضیحات سفارش</label><textarea id="customerNote" placeholder="مثلاً بسته‌بندی، طرح یا زمان دلخواه..."></textarea></div></details>
+<details style="margin:10px 0 14px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff"><summary style="cursor:pointer;font-size:13px;font-weight:700;color:var(--muted)">زمان تحویل یا توضیح اضافه (اختیاری)</summary><div class="field"><label>تاریخ موردنظر</label><input id="requestedDate" type="date"></div><div class="field"><label>توضیحات سفارش</label><textarea id="customerNote" placeholder="مثلاً بسته‌بندی، طرح یا زمان دلخواه..."></textarea></div><div class="field"><label>کد معرفی یا تبلیغ (اختیاری)</label><input id="campaignCode" maxlength="40" autocomplete="off" placeholder="اگر کدی دریافت کرده‌اید وارد کنید"></div></details>
 <div class="field" style="display:none"><label>وب‌سایت</label><input id="website" autocomplete="off"></div>
 <button class="primary" id="submitBtn" style="width:100%" onclick="submitOrder()">ثبت درخواست سفارش</button>
 </div></div><div class="toast" id="toast"></div>
 <script>
 const API = "https://roektmlbdtnkbxmqbtel.supabase.co";
 const KEY = "sb_publishable_EmLogTy4Ot_5bug0eOe-xA_ItKSRXN7";
+function getMarketingAttribution(){
+ let saved={};
+ try{saved=JSON.parse(sessionStorage.getItem('bakery_marketing_attribution')||'{}')||{}}catch(e){}
+ const params=new URLSearchParams(location.search);
+ const source=params.get('utm_source')||params.get('src')||saved.source||'';
+ const medium=params.get('utm_medium')||saved.medium||'';
+ const campaignCode=params.get('camp')||params.get('code')||saved.campaign_code||'';
+ const attribution={source:source.slice(0,80),medium:medium.slice(0,80),campaign_code:campaignCode.slice(0,40)};
+ if(source||medium||campaignCode){try{sessionStorage.setItem('bakery_marketing_attribution',JSON.stringify(attribution))}catch(e){}}
+ let referrerHost='';
+ try{referrerHost=document.referrer?new URL(document.referrer).hostname:''}catch(e){}
+ return {marketing_source:attribution.source||(document.getElementById('campaignCode')?.value.trim()?'manual_code':''),marketing_medium:attribution.medium||'',campaign_code:document.getElementById('campaignCode')?.value.trim()||attribution.campaign_code,landing_path:location.pathname.slice(0,300),referrer_host:referrerHost.slice(0,120)};
+}
 let products=[], categories=[], cart={}, activeCategory='all', settings={};
 const money = n => new Intl.NumberFormat('fa-IR').format(Math.round(Number(n)||0))+' تومان';
 function toast(s){const t=document.getElementById('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',2800)}
@@ -73,7 +86,7 @@ async function submitOrder(){
  if(customer_name.length<2||normalizePhone(customer_phone).length<8)return toast('نام و شماره تماس معتبر را وارد کنید.');
  const btn=document.getElementById('submitBtn');btn.disabled=true;btn.textContent='در حال ثبت...';
  try{
-  const r=await fetch(API+'/functions/v1/submit-order',{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+KEY},body:JSON.stringify({customer_name,customer_phone,customer_note:document.getElementById('customerNote').value,fulfillment:document.getElementById('fulfillment').value,delivery_address:document.getElementById('deliveryAddress').value,requested_date:document.getElementById('requestedDate').value||null,website:document.getElementById('website').value,items})});
+  const r=await fetch(API+'/functions/v1/submit-order',{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+KEY},body:JSON.stringify({customer_name,customer_phone,customer_note:document.getElementById('customerNote').value,fulfillment:document.getElementById('fulfillment').value,delivery_address:document.getElementById('deliveryAddress').value,requested_date:document.getElementById('requestedDate').value||null,website:document.getElementById('website').value,...getMarketingAttribution(),items})});
   const data=await r.json();if(!r.ok)throw new Error(data.error||'ثبت سفارش ناموفق بود');
   cart={};updateCart();drawCart();closeCart();toast('درخواست شما ثبت شد. کد سفارش: '+new Intl.NumberFormat('fa-IR').format(data.order_number));alert(data.message+'\nکد سفارش: '+data.order_number);
  }catch(e){toast(e.message||'خطا در ثبت سفارش');}finally{btn.disabled=false;btn.textContent='ثبت درخواست سفارش'}
