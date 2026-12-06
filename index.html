@@ -57,7 +57,7 @@ function openCart(){drawCart();document.getElementById('cartOverlay').classList.
 function closeCart(){document.getElementById('cartOverlay').classList.remove('show')}
 function drawCart(){
  const entries=Object.entries(cart).filter(([id,q])=>q>0);
- document.getElementById('cartLines').innerHTML=entries.length?entries.map(([id,q])=>{const p=products.find(x=>x.id===id);return '<div class="cartline"><div><b>'+esc(p.name)+'</b><div class="note">'+(p.price!==null?money(p.price)+' / '+esc(p.unit_label):'قیمت پس از هماهنگی')+'</div></div><div class="qty"><button onclick="changeQty(\''+id+'\',-1)">−</button><b>'+new Intl.NumberFormat('fa-IR').format(q,{maximumFractionDigits:3})+'</b><button onclick="changeQty(\''+id+'\',1)">+</button></div></div>'}).join(''):'<div class="empty">سبد سفارش خالی است.</div>';
+ document.getElementById('cartLines').innerHTML=entries.length?entries.map(([id,q])=>{const p=products.find(x=>x.id===id);return '<div class="cartline"><div><b>'+esc(p.name)+'</b><div class="note">'+(p.price!==null?money(p.price)+' / '+esc(p.unit_label):'قیمت پس از هماهنگی')+'</div></div><div class="qty"><button onclick="changeQty(\''+id+'\',-1)">−</button><b>'+new Intl.NumberFormat('fa-IR',{maximumFractionDigits:3}).format(q)+'</b><button onclick="changeQty(\''+id+'\',1)">+</button></div></div>'}).join(''):'<div class="empty">سبد سفارش خالی است.</div>';
  const total=entries.reduce((sum,[id,q])=>{const p=products.find(x=>x.id===id);return sum+(p.price===null?0:Number(p.price)*q)},0);
  document.getElementById('cartTotal').textContent=money(total);
 }
