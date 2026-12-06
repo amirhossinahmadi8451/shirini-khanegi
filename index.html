@@ -64,8 +64,8 @@ function drawCart(){
 function changeQty(id,n){cart[id]=(cart[id]||0)+n;if(cart[id]<=0)delete cart[id];updateCart();drawCart()}
 function toggleAddress(){document.getElementById('addressField').style.display=document.getElementById('fulfillment').value==='pickup'?'none':'grid'}
 function customOrder(){const id=products.find(p=>p.requires_quote||p.pricing_mode==='quote');if(id){addToCart(id.id);openCart();document.getElementById('customerNote').value='درخواست سفارش ویژه: ';}else{openCart();document.getElementById('customerNote').value='درخواست سفارش ویژه: '}}
-async function normalizePhone(value){return String(value||'').replace(/[۰-۹]/g,d=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d))).replace(/[٠-٩]/g,d=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))).replace(/\D/g,'')}
-function submitOrder(){
+function normalizePhone(value){return String(value||'').replace(/[۰-۹]/g,d=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d))).replace(/[٠-٩]/g,d=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))).replace(/\D/g,'')}
+async function submitOrder(){
  const items=Object.entries(cart).map(([product_id,quantity])=>({product_id,quantity}));
  if(!items.length)return toast('ابتدا محصولی به سبد اضافه کنید.');
  const customer_name=document.getElementById('customerName').value.trim(),customer_phone=document.getElementById('customerPhone').value.trim();
