@@ -95,14 +95,15 @@ const demoImageByName={
  'آبنبات چوبی ساده':'https://web-service.zarchin.shop/files/1740458814-437.webp',
  'آبنبات چوبی استیکری':'https://www.adcomarketing.com/images/thumbs/0064467_swirl-lollipops_625.jpeg'
 };
+function handleProductImageError(img){if(img.dataset.fallback){const fallback=img.dataset.fallback;img.dataset.fallback='';if(img.src!==fallback){img.src=fallback;return;}}img.onerror=null;img.style.visibility='hidden';}
 function renderProducts(){
  const q=document.getElementById('search').value.trim().toLowerCase();
  const list=products.filter(p=>(activeCategory==='all'||p.category_id===activeCategory)&&(!q||p.name.toLowerCase().includes(q)));
  document.getElementById('productGrid').innerHTML=list.length?list.map(p=>{
-  const key=String(p.name||'').replace(/^شیرینی\s*/,'').trim();
-  const defaultPhoto=p.pricing_mode==='quote'?'https://www.afsheed.com/uploads/4/8/3/5/48358883/08-89-02-dsc-0588_orig.jpg':'https://img-global.cpcdn.com/recipes/185d7d09418dd3f6/680x781cq80/%D8%B4%DB%8C%D8%B1%DB%8C%D9%86%DB%8C-%D9%86%D9%88%D9%86-%D8%A8%D8%B1%D9%86%D8%AC%DB%8C%D8%A8%D8%AF%D9%88%D9%86-%D8%A7%D8%B3%D8%AA%D8%B1%D8%A7%D8%AD%D8%AA-%D8%AF%D8%B3%D8%AA%D9%88%D8%B1-%D8%A7%D8%B5%D9%84%DB%8C-%D8%B9%DA%A9%D8%B3.jpg';
+  const key=String(p.name||'').replace(/^شیرینی\\s*/,'').trim();
+  const defaultPhoto=p.pricing_mode==='quote'?'https://www.afsheed.com/uploads/4/8/3/5/48358883/08-89-02-dsc-0588_orig.jpg':'https://img-global.cpcdn.com/recipes/185d7d09418dd3f6/680x781cq80/%D8%B4%DB%8C%D8%B1%DB%8C%D9%86%DB%8C-%D9%86%D9%88%D9%86-%D8%A8%D8%B1%D9%86%D8%AC%DB%8C%D8%A8%D8%AF%D9%88%D9%86-%D8%A7%D8%B3%D8%AA%D8%B1%D8%A7%D8%ح%D8ت-%D8%AF%D8%B3%D8%AA%D9%88%D8%B1-%D8%A7%D8%B5%D9%84%DB%8C-%D8%B9%DA%A9%D8%B3.jpg';
   const imageUrl=p.image_url||demoImageByName[key]||defaultPhoto;
-  const photo='<img src="'+esc(imageUrl)+'" data-fallback="'+esc(defaultPhoto)+'" alt="'+esc(p.name)+'" loading="lazy" referrerpolicy="no-referrer" onerror="if(this.dataset.fallback&&this.src!==this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback='\'\'';}else{this.onerror=null;this.style.visibility='\'hidden\'';}" style="width:100%;height:100%;object-fit:cover;display:block">';
+  const photo='<img src="'+esc(imageUrl)+'" data-fallback="'+esc(defaultPhoto)+'" alt="'+esc(p.name)+'" loading="lazy" referrerpolicy="no-referrer" onerror="handleProductImageError(this)" style="width:100%;height:100%;object-fit:cover;display:block">';
   return '<article class="product"><div class="photo">'+photo+'</div><div class="pbody"><h3>'+esc(p.name)+'</h3><div class="desc">'+esc(p.description||'تهیه‌شده به‌صورت خانگی و تازه')+'</div><div class="price">'+(p.price!==null&&!p.requires_quote?money(p.price)+' / '+esc(p.unit_label):'قیمت پس از هماهنگی')+'</div><button class="add" data-id="'+esc(p.id)+'" onclick="addToCart(this.dataset.id)">افزودن به سبد</button></div></article>';
  }).join(''):'<div class="empty">محصولی با این مشخصات پیدا نشد.</div>';
 }
