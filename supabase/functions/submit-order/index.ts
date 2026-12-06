@@ -61,6 +61,12 @@ Deno.serve(async (req: Request) => {
       ? body.fulfillment
       : "pickup";
     const requestedDate = body?.requested_date ? String(body.requested_date) : null;
+    const cleanAttribution = (value: unknown, max: number) => value == null ? null : String(value).trim().replace(/[<>\\"]/g, "").slice(0, max) || null;
+    const marketingSource = cleanAttribution(body?.marketing_source, 80);
+    const marketingMedium = cleanAttribution(body?.marketing_medium, 80);
+    const campaignCode = cleanAttribution(body?.campaign_code, 40);
+    const landingPath = cleanAttribution(body?.landing_path, 300);
+    const referrerHost = cleanAttribution(body?.referrer_host, 120);
     const items = Array.isArray(body?.items) ? body.items : [];
 
     if (customerName.length < 2) return json({ error: "نام و نام خانوادگی را وارد کنید." }, 400);
@@ -158,6 +164,11 @@ Deno.serve(async (req: Request) => {
       subtotal,
       total_amount: subtotal,
       requires_manual_quote: requiresQuote,
+      marketing_source: marketingSource,
+      marketing_medium: marketingMedium,
+      campaign_code: campaignCode,
+      landing_path: landingPath,
+      referrer_host: referrerHost,
     }).select("id,order_number").single();
     if (orderError) throw orderError;
 
