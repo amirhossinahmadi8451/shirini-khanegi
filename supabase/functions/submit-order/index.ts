@@ -85,14 +85,6 @@ Deno.serve(async (req: Request) => {
       return json({ error: "مقدار یکی از محصولات معتبر نیست." }, 400);
     }
 
-    const supabaseUrl = Deno.env.get("SUPABASE_URL");
-    const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
-    if (!supabaseUrl || !serviceKey) return json({ error: "تنظیمات سرور کامل نیست." }, 500);
-
-    const admin = createClient(supabaseUrl, serviceKey, {
-      auth: { autoRefreshToken: false, persistSession: false },
-    });
-
     const { data: settings, error: settingsError } = await admin
       .from("store_settings").select("accepts_orders, minimum_order_amount").eq("id", true).single();
     if (settingsError) throw settingsError;
