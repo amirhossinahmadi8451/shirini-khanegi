@@ -81,10 +81,10 @@ function renderProducts(){
  const q=document.getElementById('search').value.trim().toLowerCase();
  const list=products.filter(p=>(activeCategory==='all'||p.category_id===activeCategory)&&(!q||p.name.toLowerCase().includes(q)));
  document.getElementById('productGrid').innerHTML=list.length?list.map(p=>{
-  const key=String(p.name||'').replace(/^شیرینی\\s*/,'').trim();
+  const key=String(p.name||'').replace(/^شیرینی\s*/,'').trim();
   const imageUrl=p.image_url||demoImageByName[key]||'';
   const photo=imageUrl?'<img src="'+esc(imageUrl)+'" alt="'+esc(p.name)+'" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">':(p.pricing_mode==='quote'?'🎂':'🍪');
-  return '<article class="product"><div class="photo">'+photo+'</div><div class="pbody"><h3>'+esc(p.name)+'</h3><div class="desc">'+esc(p.description||'تهیه‌شده به‌صورت خانگی و تازه')+'</div><div class="price">'+(p.price!==null&&!p.requires_quote?money(p.price)+' / '+esc(p.unit_label):'قیمت پس از هماهنگی')+'</div><button class="add" onclick="addToCart(\\''+p.id+'\\')">افزودن به سبد</button></div></article>';
+  return '<article class="product"><div class="photo">'+photo+'</div><div class="pbody"><h3>'+esc(p.name)+'</h3><div class="desc">'+esc(p.description||'تهیه‌شده به‌صورت خانگی و تازه')+'</div><div class="price">'+(p.price!==null&&!p.requires_quote?money(p.price)+' / '+esc(p.unit_label):'قیمت پس از هماهنگی')+'</div><button class="add" data-id="'+esc(p.id)+'" onclick="addToCart(this.dataset.id)">افزودن به سبد</button></div></article>';
  }).join(''):'<div class="empty">محصولی با این مشخصات پیدا نشد.</div>';
 }
 function quantityStep(p){return p?.pricing_mode==='per_kg'?0.5:1}
