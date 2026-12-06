@@ -17,6 +17,14 @@ Deno.serve(async (req: Request) => {
   if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
 
   try {
+    const supabaseUrl = Deno.env.get("SUPABASE_URL");
+    const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+    if (!supabaseUrl || !serviceKey) return json({ error: "تنظیمات سرور کامل نیست." }, 500);
+
+    const admin = createClient(supabaseUrl, serviceKey, {
+      auth: { autoRefreshToken: false, persistSession: false },
+    });
+
     const forwardedFor = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
     const clientIp = req.headers.get("cf-connecting-ip")
       ?? req.headers.get("x-real-ip")
