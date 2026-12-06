@@ -19,10 +19,10 @@
 <section class="custom"><div><h3>سفارش‌های خاص و عمده 🎂</h3><p>برای سفارش حجم بالا، طرح دلخواه یا محصولات مناسبتی، درخواست خود را ثبت کنید تا قیمت و زمان آماده‌سازی هماهنگ شود.</p></div><button class="primary" onclick="customOrder()">ثبت درخواست ویژه</button></section>
 </main><footer class="footer"><div class="wrap"><span id="footerName">شیرینی خانگی</span> · تهیه‌شده با عشق در بشرویه</div></footer>
 <div class="overlay" id="cartOverlay" onclick="if(event.target===this)closeCart()"><div class="drawer"><div class="drawerHead"><h3>سبد سفارش شما</h3><button class="close" onclick="closeCart()">×</button></div><div id="cartLines"></div><div class="total"><span>جمع تقریبی</span><span id="cartTotal">۰ تومان</span></div><p class="note">قیمت نهایی سفارش‌های سفارشی یا محصولاتی که قیمت آن‌ها هنوز ثبت نشده، پس از بررسی توسط فروشگاه اعلام می‌شود. پرداخت در این مرحله آنلاین نیست.</p>
-<h3>اطلاعات تحویل</h3><div class="row2"><div class="field"><label>نام و نام خانوادگی *</label><input id="customerName" maxlength="120" placeholder="نام شما"></div><div class="field"><label>شماره تماس *</label><input id="customerPhone" inputmode="tel" maxlength="20" placeholder="09xxxxxxxxx"></div></div>
-<div class="row2"><div class="field"><label>روش دریافت</label><select id="fulfillment" onchange="toggleAddress()"><option value="pickup">تحویل حضوری</option><option value="local_delivery">ارسال داخل شهر</option></select></div><div class="field"><label>تاریخ موردنظر</label><input id="requestedDate" type="date"></div></div>
-<div class="field" id="addressField" style="display:none"><label>آدرس تحویل *</label><textarea id="deliveryAddress" placeholder="آدرس کامل"></textarea></div>
-<div class="field"><label>توضیحات سفارش (اختیاری)</label><textarea id="customerNote" placeholder="مثلاً وزن، بسته‌بندی، طرح یا زمان دلخواه..."></textarea></div>
+<h3>اطلاعات تحویل</h3><div class="row2"><div class="field"><label>نام و نام خانوادگی *</label><input id="customerName" maxlength="120" autocomplete="name" placeholder="نام شما"></div><div class="field"><label>شماره تماس *</label><input id="customerPhone" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="09xxxxxxxxx"></div></div>
+<div class="field"><label>روش دریافت</label><select id="fulfillment" onchange="toggleAddress()"><option value="pickup">تحویل حضوری</option><option value="local_delivery">ارسال داخل شهر</option></select></div>
+<div class="field" id="addressField" style="display:none"><label>آدرس تحویل *</label><textarea id="deliveryAddress" autocomplete="street-address" placeholder="آدرس کامل"></textarea></div>
+<details style="margin:10px 0 14px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff"><summary style="cursor:pointer;font-size:13px;font-weight:700;color:var(--muted)">زمان تحویل یا توضیح اضافه (اختیاری)</summary><div class="field"><label>تاریخ موردنظر</label><input id="requestedDate" type="date"></div><div class="field"><label>توضیحات سفارش</label><textarea id="customerNote" placeholder="مثلاً بسته‌بندی، طرح یا زمان دلخواه..."></textarea></div></details>
 <div class="field" style="display:none"><label>وب‌سایت</label><input id="website" autocomplete="off"></div>
 <button class="primary" id="submitBtn" style="width:100%" onclick="submitOrder()">ثبت درخواست سفارش</button>
 </div></div><div class="toast" id="toast"></div>
@@ -53,7 +53,7 @@ function renderProducts(){
 }
 function quantityStep(p){return p?.pricing_mode==='per_kg'?0.5:1}
 function addToCart(id){const p=products.find(x=>x.id===id);if(!p)return;cart[id]=Number(((cart[id]||0)===0?Number(p.minimum_quantity||1):(cart[id]+quantityStep(p))).toFixed(3));updateCart();toast('به سبد سفارش اضافه شد')}
-function updateCart(){const count=Object.values(cart).reduce((a,b)=>a+b,0);document.getElementById('cartCount').textContent=new Intl.NumberFormat('fa-IR').format(count)}
+function updateCart(){const count=Object.values(cart).filter(q=>q>0).length;document.getElementById('cartCount').textContent=new Intl.NumberFormat('fa-IR').format(count)}
 function openCart(){drawCart();document.getElementById('cartOverlay').classList.add('show')}
 function closeCart(){document.getElementById('cartOverlay').classList.remove('show')}
 function drawCart(){
