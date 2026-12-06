@@ -17,6 +17,25 @@ Deno.serve(async (req: Request) => {
   if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
 
   try {
+    const forwardedFor = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
+    const clientIp = req.headers.get("cf-connecting-ip")
+      ?? req.headers.get("x-real-ip")
+      ?? forwardedFor
+      ?? "unknown";
+    const encoder = new TextEncoder();
+    const hmacKey = await crypto.subtle.importKey(
+      "raw", encoder.encode(serviceKey), { name: "HMAC", hash: "SHA-256" }, false, ["sign"],
+    );
+    const digest = await crypto.subtle.sign("HMAC", hmacKey, encoder.encode(clientIp));
+    const ipHash = Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
+    const { data: rateAllowed, error: rateError } = await admin.rpc("consume_order_rate_limit", {
+      p_ip_hash: ipHash,
+      p_limit: 12,
+      p_window_seconds: 600,
+    });
+    if (rateError) throw rateError;
+    if (!rateAllowed) return json({ error: "تعداد درخواست‌ها بیش از حد مجاز است. لطفاً ۱۰ دقیقه دیگر تلاش کنید." }, 429);
+
     const body = await req.json();
     if (typeof body?.website === "string" && body.website.trim() !== "") {
       return json({ ok: true, message: "درخواست ثبت شد." });
