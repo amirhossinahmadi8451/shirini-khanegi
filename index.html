@@ -70,7 +70,7 @@ async function init(){
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function setCategory(id,el){activeCategory=id;document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));el.classList.add('active');renderProducts()}
 const heroSlides=[
- {src:'https://img-global.cpcdn.com/recipes/185d7d09418dd3f6/680x781cq80/%D8%B4%DB%8C%D8%B1%DB%8C%D9%86%DB%8C-%D9%86%D9%88%D9%86-%D8%A8%D8%B1%D9%86%D8%AC%DB%8C%D8%A8%D8%AF%D9%88%D9%86-%D8%A7%D8%B3%D8%ت%D8%B1%D8%A7%D8%AD%D8%ت-%D8%AF%D8%B3%D8%ت%D9%88%D8%B1-%D8%A7%D8%B5%D9%84%DB%8C-%D8%B9%DA%A9%D8%B3.jpg',alt:'شیرینی برنجی ایرانی',caption:'ترد و خوش‌عطر، کنار چای'},
+ {src:'https://img-global.cpcdn.com/recipes/185d7d09418dd3f6/680x781cq80/%D8%B4%DB%8C%D8%B1%DB%8C%D9%86%DB%8C-%D9%86%D9%88%D9%86-%D8%A8%D8%B1%D9%86%D8%AC%DB%8C%D8%A8%D8%AF%D9%88%D9%86-%D8%A7%D8%B3%D8%AA%D8%B1%D8%A7%D8%AD%D8%AA-%D8%AF%D8%B3%D8%AA%D9%88%D8%B1-%D8%A7%D8%B5%D9%84%DB%8C-%D8%B9%DA%A9%D8%B3.jpg',alt:'شیرینی برنجی ایرانی',caption:'ترد و خوش‌عطر، کنار چای'},
  {src:'https://www.shirinkam.fr/cdn/shop/products/IMG_3548_2_345x345%402x.jpg?v=1610226625',alt:'شیرینی پسته‌ای',caption:'طعم پسته‌ایِ وسوسه‌انگیز'},
  {src:'https://n1s1.hsmedia.ru/d4/2b/98/d42b9813cbfe949f7331593a5e87e3f0/728x546_1_bee82730bf80b0560a47aab28b00e94e%401706x1280_0xicpGZzjv_4835554994682181280.jpg.webp',alt:'شیرینی مربایی',caption:'یک انتخاب شیرین و دلبرانه'},
  {src:'https://www.afsheed.com/uploads/4/8/3/5/48358883/08-89-02-dsc-0588_orig.jpg',alt:'کیک مناسبتی',caption:'برای جشن‌ها و لحظه‌های خاص'}
