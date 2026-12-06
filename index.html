@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f8f4ed"><title>شیرینی خانگی | تازه و با عشق</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+:root{--ink:#332a25;--muted:#84786e;--cream:#f8f4ed;--paper:#fffdf9;--rose:#b85f50;--rose2:#f3e1da;--line:#eadfd3;--green:#657a5a;--shadow:0 12px 36px #4b302014}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}.top{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}.wrap{max-width:1120px;margin:auto;padding:0 18px}.nav{height:74px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:16px;background:var(--rose2);display:grid;place-items:center;font-size:25px}.brand h1{font-size:18px;margin:0;font-weight:800}.brand small{display:block;color:var(--muted);font-size:11px}.cartbtn,.primary,.secondary{border:0;border-radius:14px;padding:11px 16px;font-weight:700}.cartbtn,.primary{background:var(--rose);color:white}.cartbtn span{background:#ffffff35;border-radius:20px;padding:1px 8px;margin-right:6px}.hero{padding:42px 0 30px}.heroCard{background:linear-gradient(115deg,#f1ded5,#f9eee2 60%,#e8e8d8);border-radius:28px;padding:30px;display:flex;justify-content:space-between;align-items:center;overflow:hidden;min-height:220px}.hero h2{font-size:clamp(25px,4vw,40px);margin:0 0 10px;line-height:1.5}.hero p{color:#66564d;max-width:530px;margin:0 0 18px}.heroArt{font-size:100px;filter:drop-shadow(0 10px 12px #9c655533);padding:0 28px}.sectionHead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 0 14px}.sectionHead h2{font-size:21px;margin:0}.search{width:min(270px,48%);border:1px solid var(--line);background:var(--paper);border-radius:13px;padding:10px 13px;outline:none}.chips{display:flex;gap:8px;overflow:auto;padding:2px 0 14px}.chip{white-space:nowrap;border:1px solid var(--line);background:var(--paper);border-radius:30px;padding:8px 15px;color:var(--muted)}.chip.active{background:var(--ink);color:white;border-color:var(--ink)}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;padding-bottom:38px}.product{background:var(--paper);border:1px solid var(--line);border-radius:19px;overflow:hidden;box-shadow:0 4px 16px #4b302008;display:flex;flex-direction:column}.photo{height:142px;background:linear-gradient(140deg,#f4e1d6,#eee8d8);display:grid;place-items:center;font-size:55px}.pbody{padding:13px;display:flex;flex-direction:column;flex:1}.pbody h3{margin:0 0 5px;font-size:15px}.desc{font-size:11px;color:var(--muted);min-height:18px}.price{font-size:13px;font-weight:800;margin:10px 0;color:var(--green)}.add{margin-top:auto;border:0;border-radius:11px;padding:9px;background:var(--rose2);color:#854b40;font-weight:700}.add:hover{background:var(--rose);color:white}.custom{background:#efe8dd;border-radius:22px;padding:22px;margin:4px 0 35px;display:flex;justify-content:space-between;gap:16px;align-items:center}.custom h3{margin:0 0 6px}.custom p{margin:0;color:var(--muted);font-size:13px}.footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:12px;text-align:center}.overlay{position:fixed;inset:0;background:#20181277;z-index:10;display:none;align-items:flex-end;justify-content:center}.overlay.show{display:flex}.drawer{background:var(--paper);width:min(100%,560px);max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:20px}.drawerHead{display:flex;justify-content:space-between;align-items:center}.close{border:0;background:#f0e9e0;border-radius:50%;width:36px;height:36px}.cartline{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);gap:10px}.qty{display:flex;align-items:center;gap:9px}.qty button{border:0;background:var(--rose2);width:28px;height:28px;border-radius:9px;color:var(--rose);font-weight:bold}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:12px;color:var(--muted)}.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px;background:white;outline:none}.field textarea{min-height:75px;resize:vertical}.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.total{display:flex;justify-content:space-between;font-weight:800;padding:14px 0}.note{font-size:11px;color:var(--muted);line-height:1.9}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;padding:11px 18px;border-radius:13px;display:none;z-index:20;font-size:13px}.empty{text-align:center;color:var(--muted);padding:40px 10px;grid-column:1/-1}.primary:disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:850px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.wrap{padding:0 13px}.nav{height:64px}.hero{padding:22px 0}.heroCard{padding:22px;min-height:185px}.heroArt{font-size:68px;padding:0 3px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.photo{height:118px}.pbody{padding:11px}.sectionHead h2{font-size:18px}.custom{align-items:flex-start;flex-direction:column}.row2{grid-template-columns:1fr}.drawer{padding:17px}}
+</style></head>
+<body>
+<header class="top"><div class="wrap nav"><div class="brand"><div class="logo">🧁</div><div><h1 id="storeName">شیرینی خانگی</h1><small id="tagline">تازه و با عشق</small></div></div><button class="cartbtn" onclick="openCart()">سبد سفارش <span id="cartCount">۰</span></button></div></header>
+<main class="wrap">
+<section class="hero"><div class="heroCard"><div><h2>یک شیرینی کوچک،<br>یک حال خوب بزرگ 🍪</h2><p>شیرینی‌های خانگی تازه، با مواد اولیه باکیفیت و آماده‌شده با عشق. سفارش‌های خاص شما را هم با هماهنگی می‌پذیریم.</p><button class="primary" onclick="document.getElementById('productsTitle').scrollIntoView({behavior:'smooth'})">دیدن محصولات</button></div><div class="heroArt">🍰</div></div></section>
+<div class="sectionHead"><h2 id="productsTitle">محصولات ما</h2><input id="search" class="search" placeholder="جست‌وجوی شیرینی..." oninput="renderProducts()"></div>
+<div class="chips" id="categories"><button class="chip active" data-id="all" onclick="setCategory('all',this)">همه</button></div>
+<section class="grid" id="productGrid"><div class="empty">در حال دریافت محصولات...</div></section>
+<section class="custom"><div><h3>سفارش‌های خاص و عمده 🎂</h3><p>برای سفارش حجم بالا، طرح دلخواه یا محصولات مناسبتی، درخواست خود را ثبت کنید تا قیمت و زمان آماده‌سازی هماهنگ شود.</p></div><button class="primary" onclick="customOrder()">ثبت درخواست ویژه</button></section>
+</main><footer class="footer"><div class="wrap"><span id="footerName">شیرینی خانگی</span> · تهیه‌شده با عشق در بشرویه</div></footer>
+<div class="overlay" id="cartOverlay" onclick="if(event.target===this)closeCart()"><div class="drawer"><div class="drawerHead"><h3>سبد سفارش شما</h3><button class="close" onclick="closeCart()">×</button></div><div id="cartLines"></div><div class="total"><span>جمع تقریبی</span><span id="cartTotal">۰ تومان</span></div><p class="note">قیمت نهایی سفارش‌های سفارشی یا محصولاتی که قیمت آن‌ها هنوز ثبت نشده، پس از بررسی توسط فروشگاه اعلام می‌شود. پرداخت در این مرحله آنلاین نیست.</p>
+<h3>اطلاعات تحویل</h3><div class="row2"><div class="field"><label>نام و نام خانوادگی *</label><input id="customerName" maxlength="120" placeholder="نام شما"></div><div class="field"><label>شماره تماس *</label><input id="customerPhone" inputmode="tel" maxlength="20" placeholder="09xxxxxxxxx"></div></div>
+<div class="row2"><div class="field"><label>روش دریافت</label><select id="fulfillment" onchange="toggleAddress()"><option value="pickup">تحویل حضوری</option><option value="local_delivery">ارسال داخل شهر</option></select></div><div class="field"><label>تاریخ موردنظر</label><input id="requestedDate" type="date"></div></div>
+<div class="field" id="addressField" style="display:none"><label>آدرس تحویل *</label><textarea id="deliveryAddress" placeholder="آدرس کامل"></textarea></div>
+<div class="field"><label>توضیحات سفارش (اختیاری)</label><textarea id="customerNote" placeholder="مثلاً وزن، بسته‌بندی، طرح یا زمان دلخواه..."></textarea></div>
+<div class="field" style="display:none"><label>وب‌سایت</label><input id="website" autocomplete="off"></div>
+<button class="primary" id="submitBtn" style="width:100%" onclick="submitOrder()">ثبت درخواست سفارش</button>
+</div></div><div class="toast" id="toast"></div>
+<script>
+const API = "https://roektmlbdtnkbxmqbtel.supabase.co";
+const KEY = "sb_publishable_EmLogTy4Ot_5bug0eOe-xA_ItKSRXN7";
+let products=[], categories=[], cart={}, activeCategory='all', settings={};
+const money = n => new Intl.NumberFormat('fa-IR').format(Math.round(Number(n)||0))+' تومان';
+function toast(s){const t=document.getElementById('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',2800)}
+async function api(path,opts={}){const r=await fetch(API+'/rest/v1/'+path,{...opts,headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json',...(opts.headers||{})}});if(!r.ok)throw new Error(await r.text());return r.status===204?null:r.json()}
+async function init(){
+ try{
+  const [p,c,s]=await Promise.all([api('products?select=*&is_active=eq.true&order=sort_order.asc'),api('categories?select=*&is_active=eq.true&order=sort_order.asc'),api('store_settings?select=*&id=eq.true')]);
+  products=p||[];categories=c||[];settings=s?.[0]||{};
+  document.getElementById('storeName').textContent=settings.store_name||'شیرینی خانگی';
+  document.getElementById('footerName').textContent=settings.store_name||'شیرینی خانگی';
+  document.getElementById('tagline').textContent=settings.tagline||'تازه و با عشق';
+  document.getElementById('categories').innerHTML='<button class="chip active" data-id="all" onclick="setCategory(\'all\',this)">همه</button>'+categories.map(x=>'<button class="chip" data-id="'+x.id+'" onclick="setCategory(\''+x.id+'\',this)">'+esc(x.name)+'</button>').join('');
+  renderProducts();
+ }catch(e){document.getElementById('productGrid').innerHTML='<div class="empty">دریافت محصولات با خطا روبه‌رو شد. لطفاً صفحه را دوباره بارگذاری کنید.</div>';console.error(e)}
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function setCategory(id,el){activeCategory=id;document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));el.classList.add('active');renderProducts()}
+function renderProducts(){
+ const q=document.getElementById('search').value.trim().toLowerCase();
+ const list=products.filter(p=>(activeCategory==='all'||p.category_id===activeCategory)&&(!q||p.name.toLowerCase().includes(q)));
+ document.getElementById('productGrid').innerHTML=list.length?list.map(p=>'<article class="product"><div class="photo">'+(p.image_url?'<img src="'+esc(p.image_url)+'" style="width:100%;height:100%;object-fit:cover">':(p.pricing_mode==='quote'?'🎂':'🍪'))+'</div><div class="pbody"><h3>'+esc(p.name)+'</h3><div class="desc">'+esc(p.description||'تهیه‌شده به‌صورت خانگی و تازه')+'</div><div class="price">'+(p.price!==null?money(p.price)+' / '+esc(p.unit_label):'قیمت پس از هماهنگی')+'</div><button class="add" onclick="addToCart(\''+p.id+'\')">افزودن به سبد</button></div></article>').join(''):'<div class="empty">محصولی با این مشخصات پیدا نشد.</div>';
+}
+function addToCart(id){cart[id]=(cart[id]||0)+1;updateCart();toast('به سبد سفارش اضافه شد')}
+function updateCart(){const count=Object.values(cart).reduce((a,b)=>a+b,0);document.getElementById('cartCount').textContent=new Intl.NumberFormat('fa-IR').format(count)}
+function openCart(){drawCart();document.getElementById('cartOverlay').classList.add('show')}
+function closeCart(){document.getElementById('cartOverlay').classList.remove('show')}
+function drawCart(){
+ const entries=Object.entries(cart).filter(([id,q])=>q>0);
+ document.getElementById('cartLines').innerHTML=entries.length?entries.map(([id,q])=>{const p=products.find(x=>x.id===id);return '<div class="cartline"><div><b>'+esc(p.name)+'</b><div class="note">'+(p.price!==null?money(p.price)+' / '+esc(p.unit_label):'قیمت پس از هماهنگی')+'</div></div><div class="qty"><button onclick="changeQty(\''+id+'\',-1)">−</button><b>'+new Intl.NumberFormat('fa-IR').format(q)+'</b><button onclick="changeQty(\''+id+'\',1)">+</button></div></div>'}).join(''):'<div class="empty">سبد سفارش خالی است.</div>';
+ const total=entries.reduce((sum,[id,q])=>{const p=products.find(x=>x.id===id);return sum+(p.price===null?0:Number(p.price)*q)},0);
+ document.getElementById('cartTotal').textContent=money(total);
+}
+function changeQty(id,n){cart[id]=(cart[id]||0)+n;if(cart[id]<=0)delete cart[id];updateCart();drawCart()}
+function toggleAddress(){document.getElementById('addressField').style.display=document.getElementById('fulfillment').value==='pickup'?'none':'grid'}
+function customOrder(){const id=products.find(p=>p.requires_quote||p.pricing_mode==='quote');if(id){addToCart(id.id);openCart();document.getElementById('customerNote').value='درخواست سفارش ویژه: ';}else{openCart();document.getElementById('customerNote').value='درخواست سفارش ویژه: '}}
+async function submitOrder(){
+ const items=Object.entries(cart).map(([product_id,quantity])=>({product_id,quantity}));
+ if(!items.length)return toast('ابتدا محصولی به سبد اضافه کنید.');
+ const customer_name=document.getElementById('customerName').value.trim(),customer_phone=document.getElementById('customerPhone').value.trim();
+ if(customer_name.length<2||customer_phone.replace(/\D/g,'').length<8)return toast('نام و شماره تماس معتبر را وارد کنید.');
+ const btn=document.getElementById('submitBtn');btn.disabled=true;btn.textContent='در حال ثبت...';
+ try{
+  const r=await fetch(API+'/functions/v1/submit-order',{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+KEY},body:JSON.stringify({customer_name,customer_phone,customer_note:document.getElementById('customerNote').value,fulfillment:document.getElementById('fulfillment').value,delivery_address:document.getElementById('deliveryAddress').value,requested_date:document.getElementById('requestedDate').value||null,website:document.getElementById('website').value,items})});
+  const data=await r.json();if(!r.ok)throw new Error(data.error||'ثبت سفارش ناموفق بود');
+  cart={};updateCart();drawCart();closeCart();toast('درخواست شما ثبت شد. کد سفارش: '+new Intl.NumberFormat('fa-IR').format(data.order_number));alert(data.message+'\nکد سفارش: '+data.order_number);
+ }catch(e){toast(e.message||'خطا در ثبت سفارش');}finally{btn.disabled=false;btn.textContent='ثبت درخواست سفارش'}
+}
+init();
+</script></body></html>
