@@ -68,7 +68,7 @@ Deno.serve(async (req: Request) => {
     const ids = [...new Set(normalized.map((x: any) => x.product_id))];
     const { data: products, error: productsError } = await admin
       .from("products")
-      .select("id,name,price,unit_label,minimum_quantity,requires_quote,is_active")
+      .select("id,name,price,unit_label,minimum_quantity,pricing_mode,requires_quote,is_active")
       .in("id", ids).eq("is_active", true);
     if (productsError) throw productsError;
     if (!products || products.length !== ids.length) return json({ error: "یکی از محصولات دیگر قابل سفارش نیست." }, 400);
@@ -77,7 +77,7 @@ Deno.serve(async (req: Request) => {
     let requiresQuote = false;
     const orderLines = normalized.map((item: any) => {
       const product = products.find((p: any) => p.id === item.product_id);
-      if (!product || item.quantity < Number(product.minimum_quantity)) {
+      if (!product || item.quantity < Number(product.minimum_quantity) || (product.pricing_mode === "per_kg" && Math.abs(item.quantity * 2 - Math.round(item.quantity * 2)) > 0.000001) || (product.pricing_mode !== "per_kg" && !Number.isInteger(item.quantity))) {
         throw new Error("حداقل مقدار سفارش یکی از محصولات رعایت نشده است.");
       }
       const quote = Boolean(product.requires_quote) || product.price === null;
