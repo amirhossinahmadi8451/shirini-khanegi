@@ -51,6 +51,7 @@ const money = n => new Intl.NumberFormat('fa-IR').format(Math.round(Number(n)||0
 function toast(s){const t=document.getElementById('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',2800)}
 function showOrderSuccess(data){document.getElementById('successMessage').textContent=data.message||'درخواست سفارش شما با موفقیت ثبت شد.';document.getElementById('successOrderCode').textContent=new Intl.NumberFormat('fa-IR').format(data.order_number);document.getElementById('successOverlay').classList.add('show')}
 function closeSuccess(){document.getElementById('successOverlay').classList.remove('show')}
+function renderPaymentInfo(){const box=document.getElementById('paymentInfo'),method=document.getElementById('paymentMethod')?.value||'card_transfer';if(!box)return;if(method==='cash_on_delivery'){box.textContent='مبلغ سفارش هنگام تحویل دریافت می‌شود. این گزینه نیز در نسخه آزمایشی است.';return;}if(settings.payment_test_mode!==false){box.textContent='حالت آزمایشی فعال است؛ برای تست مسیر سفارش، هیچ وجهی واریز نکنید. پس از نهایی شدن اطلاعات کارت، پرداخت واقعی فعال خواهد شد.';return;}const card=String(settings.bank_card_number||'');const holder=String(settings.bank_card_holder||'');box.innerHTML=card?'<b>شماره کارت:</b> '+esc(card)+'<br><b>به نام:</b> '+esc(holder||'نام صاحب کارت ثبت نشده')+'<div class="field"><label>شماره پیگیری واریز (اختیاری)</label><input id="paymentReference" maxlength="100" placeholder="پس از واریز وارد کنید"></div>':'اطلاعات کارت فروشگاه هنوز ثبت نشده است؛ لطفاً از روش پرداخت هنگام تحویل استفاده کنید.';}
 async function api(path,opts={}){const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),12000);try{const r=await fetch(API+'/rest/v1/'+path,{...opts,signal:controller.signal,headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json',...(opts.headers||{})}});if(!r.ok)throw new Error('HTTP '+r.status+' '+(await r.text()).slice(0,180));return r.status===204?null:r.json()}finally{clearTimeout(timer)}}
 async function init(){
  const grid=document.getElementById('productGrid');grid.innerHTML='<div class="empty">در حال دریافت محصولات...</div>';
@@ -61,6 +62,7 @@ async function init(){
   const [catResult,settingsResult]=await Promise.allSettled([api('categories?select=*&is_active=eq.true&order=sort_order.asc'),api('store_settings?select=*&id=eq.true')]);
   if(catResult.status==='fulfilled')categories=catResult.value||[];
   if(settingsResult.status==='fulfilled')settings=settingsResult.value?.[0]||{};
+  renderPaymentInfo();
   document.getElementById('storeName').textContent=settings.store_name||'شیرینی خانگی';
   document.getElementById('footerName').textContent=settings.store_name||'شیرینی خانگی';
   document.getElementById('tagline').textContent=settings.tagline||'تازه و با عشق';
@@ -130,7 +132,7 @@ async function submitOrder(){
  if(customer_name.length<2||normalizePhone(customer_phone).length<8)return toast('نام و شماره تماس معتبر را وارد کنید.');
  const btn=document.getElementById('submitBtn');btn.disabled=true;btn.textContent='در حال ثبت...';
  try{
-  const r=await fetch(API+'/functions/v1/submit-order',{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+KEY},body:JSON.stringify({customer_name,customer_phone,customer_note:document.getElementById('customerNote').value,fulfillment:document.getElementById('fulfillment').value,delivery_address:document.getElementById('deliveryAddress').value,requested_date:document.getElementById('requestedDate').value||null,website:document.getElementById('website').value,...getMarketingAttribution(),items})});
+  const r=await fetch(API+'/functions/v1/submit-order',{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+KEY},body:JSON.stringify({customer_name,customer_phone,payment_method:document.getElementById('paymentMethod')?.value||'card_transfer',payment_reference:document.getElementById('paymentReference')?.value||null,customer_note:document.getElementById('customerNote').value,fulfillment:document.getElementById('fulfillment').value,delivery_address:document.getElementById('deliveryAddress').value,requested_date:document.getElementById('requestedDate').value||null,website:document.getElementById('website').value,...getMarketingAttribution(),items})});
   const data=await r.json();if(!r.ok)throw new Error(data.error||'ثبت سفارش ناموفق بود');
   cart={};updateCart();drawCart();closeCart();showOrderSuccess(data);
  }catch(e){toast(e.message||'خطا در ثبت سفارش');}finally{btn.disabled=false;btn.textContent='ثبت درخواست سفارش'}
