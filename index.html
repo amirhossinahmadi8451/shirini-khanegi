@@ -13,6 +13,16 @@
 @media(max-width:850px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.wrap{padding:0 13px}.nav{height:64px}.hero{padding:20px 0 14px}.heroCard{padding:23px 20px 18px;min-height:0;grid-template-columns:1fr;gap:4px}.hero h2{font-size:29px}.hero p{font-size:13px;margin-bottom:16px}.heroVisual{height:185px;margin-top:8px}.heroVisual:before{width:180px;height:180px}.heroPlaceholder{height:178px;width:min(85%,300px);font-size:76px;border-width:5px}.imageNote{bottom:-2px;right:9%}.sensoryLine{gap:9px;font-size:10px;padding-top:13px}.sensoryLine i{display:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.photo{height:150px}.pbody{padding:11px}.sectionHead{align-items:flex-start;flex-direction:column}.sectionHead h2{font-size:19px}.search{width:100%}.custom{align-items:flex-start;flex-direction:column}.row2{grid-template-columns:1fr}.drawer{padding:17px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 
+
+.trackPanel{margin:4px 0 28px;padding:20px;border:1px solid #cfe5f0;border-radius:18px;background:linear-gradient(120deg,#f0faff,#fff)}
+.trackPanel h3{margin:0 0 6px;font-size:18px;color:#102a43}
+.trackPanel>p{margin:0 0 12px;color:#60788d;font-size:12px;line-height:1.9}
+.trackForm{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end}
+.trackForm .field{margin:0}.trackResult{display:none;margin-top:14px;padding:14px;border:1px solid #dce8f0;border-radius:13px;background:#fff}
+.trackResult.show{display:block}.trackStatus{font-weight:900;color:#087da8;font-size:16px;margin-bottom:8px}
+.trackHistory{display:grid;gap:8px;margin-top:10px}.trackHistoryItem{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #edf2f6;font-size:12px}
+@media(max-width:600px){.trackForm{grid-template-columns:1fr}.trackForm button{width:100%}}
+
 .product .photo{cursor:zoom-in}
 .imageViewer{position:fixed;inset:0;background:#061827ef;z-index:30;display:none;align-items:center;justify-content:center;padding:22px;backdrop-filter:blur(7px)}
 .imageViewer.show{display:flex}
@@ -27,6 +37,17 @@
 <main class="wrap">
 <div class="testNotice">نسخه آزمایشی فروشگاه · قیمت‌ها فعلاً نمونه هستند و قبل از شروع فروش واقعی بازبینی می‌شوند.</div>
 <section class="hero"><div class="heroCard"><div class="heroCopy"><span class="eyebrow">لحظه‌ای برای یک طعم دوست‌داشتنی</span><h2>فقط تصور کن…<br><em>یک گاز از شیرینیِ دلخواهت</em></h2><p>عطر شیرینی، بافت لطیف و طعمی که دلت می‌خواهد کمی بیشتر کنار چایت بماند. انتخاب کن؛ بقیه‌اش را با عشق آماده می‌کنیم.</p><div class="heroActions"><button class="primary" onclick="document.getElementById('productsTitle').scrollIntoView({behavior:'smooth'})">هوس‌برانگیزها رو ببین</button><span class="heroHint">🍪 از شیرینی‌های سنتی تا کیک‌های مناسبتی</span></div></div><div class="heroVisual"><div class="heroPlaceholder" role="img" aria-label="تصاویر واقعی محصولات به‌زودی اضافه می‌شوند">🧁</div><div class="imageNote">یه دونه دیگه هم…</div></div><div class="heroGlow"></div></div><div class="sensoryLine"><span>☕ کنار چای عصرونه</span><i></i><span>🎁 برای هدیه و دورهمی</span><i></i><span>🤍 برای وقت‌هایی که شیرینی می‌چسبه</span></div></section>
+
+<section class="trackPanel" id="trackOrderPanel">
+  <h3>پیگیری سفارش من 📦</h3>
+  <p>کد پیگیری و شماره موبایلی را که هنگام ثبت سفارش وارد کردی بنویس تا آخرین وضعیت سفارش را ببینی.</p>
+  <form class="trackForm" onsubmit="trackOrder(event)">
+    <div class="field"><label for="trackOrderNumber">کد سفارش</label><input id="trackOrderNumber" inputmode="numeric" maxlength="18" placeholder="مثلاً ۱۲۳۴۵" required></div>
+    <div class="field"><label for="trackPhone">شماره موبایل ثبت‌شده</label><input id="trackPhone" inputmode="tel" maxlength="20" placeholder="09xxxxxxxxx" required></div>
+    <button class="primary" id="trackButton" type="submit">نمایش وضعیت سفارش</button>
+  </form>
+  <div class="trackResult" id="trackResult" aria-live="polite"></div>
+</section>
 <div class="sectionHead"><div><h2 id="productsTitle">کدوم طعم امروز صدات می‌زنه؟</h2><p class="sectionSub">از بین شیرینی‌های محبوبت انتخاب کن و به سبد سفارش اضافه کن.</p></div><input id="search" class="search" placeholder="جست‌وجوی شیرینی..." oninput="renderProducts()"></div>
 <div class="chips" id="categories"><button class="chip active" data-id="all" onclick="setCategory('all',this)">همه</button></div>
 <section class="grid" id="productGrid"><div class="empty">در حال دریافت محصولات...</div></section>
@@ -152,6 +173,35 @@ function changeQty(id,n){const p=products.find(x=>x.id===id);if(!p)return;const 
 function toggleAddress(){document.getElementById('addressField').style.display=document.getElementById('fulfillment').value==='pickup'?'none':'grid'}
 function customOrder(){const id=products.find(p=>p.requires_quote||p.pricing_mode==='quote');if(id){addToCart(id.id);openCart();document.getElementById('customerNote').value='درخواست سفارش ویژه: ';}else{openCart();document.getElementById('customerNote').value='درخواست سفارش ویژه: '}}
 function normalizePhone(value){return String(value||'').replace(/[۰-۹]/g,d=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d))).replace(/[٠-٩]/g,d=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))).replace(/\D/g,'')}
+
+const orderStatusLabels={
+ pending_review:"در انتظار بررسی فروشگاه",quoted:"قیمت اعلام شده",confirmed:"سفارش تأیید شده",
+ preparing:"در حال آماده‌سازی",ready:"آماده تحویل",completed:"تحویل داده شده",cancelled:"لغو شده"
+};
+function formatTrackDate(value){
+ if(!value)return "—";
+ try{return new Intl.DateTimeFormat("fa-IR",{dateStyle:"medium",timeStyle:"short"}).format(new Date(value))}
+ catch(e){return "—"}
+}
+async function trackOrder(event){
+ event.preventDefault();
+ const number=normalizePhone(document.getElementById("trackOrderNumber").value);
+ const phone=document.getElementById("trackPhone").value.trim();
+ const result=document.getElementById("trackResult"),button=document.getElementById("trackButton");
+ if(!number||number.length>18||normalizePhone(phone).length<8){result.className="trackResult show";result.textContent="کد سفارش و شماره موبایل معتبر را وارد کنید.";return;}
+ button.disabled=true;button.textContent="در حال بررسی...";
+ result.className="trackResult show";result.textContent="در حال دریافت وضعیت سفارش...";
+ try{
+  const response=await fetch(API+"/functions/v1/track-order",{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json"},body:JSON.stringify({order_number:number,customer_phone:phone})});
+  const data=await response.json();
+  if(!response.ok)throw new Error(data.error||"سفارش پیدا نشد.");
+  const label=orderStatusLabels[data.status]||"وضعیت سفارش به‌روزرسانی شد";
+  const history=Array.isArray(data.history)&&data.history.length?data.history:[{status:data.status,changed_at:data.updated_at||data.created_at}];
+  result.innerHTML='<div class="trackStatus">وضعیت فعلی: '+esc(label)+'</div><div class="note">کد سفارش: '+esc(data.order_number)+' · ثبت: '+esc(formatTrackDate(data.created_at))+'</div><div class="trackHistory">'+history.map(item=>'<div class="trackHistoryItem"><b>'+esc(orderStatusLabels[item.status]||item.status)+'</b><span>'+esc(formatTrackDate(item.changed_at))+'</span></div>').join("")+'</div>';
+ }catch(error){result.textContent=error.message||"دریافت وضعیت سفارش ناموفق بود.";}
+ finally{button.disabled=false;button.textContent="نمایش وضعیت سفارش";}
+}
+
 async function submitOrder(){
  const items=Object.entries(cart).map(([product_id,quantity])=>({product_id,quantity}));
  if(!items.length)return toast('ابتدا محصولی به سبد اضافه کنید.');
