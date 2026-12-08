@@ -60,7 +60,7 @@ async function init(){
   const p=await api('products?select=*&is_active=eq.true&order=sort_order.asc');
   products=Array.isArray(p)?p:[];
   renderProducts();
-  const [catResult,settingsResult]=await Promise.allSettled([api('categories?select=*&is_active=eq.true&order=sort_order.asc'),api('store_settings?select=*&id=eq.true')]);
+  const [catResult,settingsResult]=await Promise.allSettled([api('categories?select=*&is_active=eq.true&order=sort_order.asc'),api('store_public_settings?select=*&limit=1')]);
   if(catResult.status==='fulfilled')categories=catResult.value||[];
   if(settingsResult.status==='fulfilled')settings=settingsResult.value?.[0]||{};
   renderPaymentInfo();
