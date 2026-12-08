@@ -33,7 +33,7 @@
 @media(max-width:600px){.imageViewer{padding:12px}.imageViewer img{max-height:78vh}.imageViewerClose{top:12px;left:12px}}
 </style></head>
 <body>
-<header class="top"><div class="wrap nav"><div class="brand"><div class="logo">🧁</div><div><h1 id="storeName">شیرینی خانگی</h1><small id="tagline">تازه و با عشق</small></div></div><div class="navActions"><a class="adminLink" href="./admin.html" aria-label="ورود به پنل مدیریت">ورود مدیریت</a><button class="cartbtn" onclick="openCart()">سبد سفارش <span id="cartCount">۰</span></button></div></div></header>
+<header class="top"><div class="wrap nav"><div class="brand"><div class="logo">🧁</div><div><h1 id="storeName">شیرینی خانگی</h1><small id="tagline">تازه و با عشق</small></div></div><div class="navActions"><a class="adminLink" href="./admin.html" aria-label="ورود به پنل مدیریت">ورود مدیریت</a><a class="adminLink" href="https://t.me/ShirinMarketBot" target="_blank" rel="noopener noreferrer" aria-label="فعال‌سازی اعلان تلگرام">اعلان تلگرام</a><button class="cartbtn" onclick="openCart()">سبد سفارش <span id="cartCount">۰</span></button></div></div></header>
 <main class="wrap">
 <div class="testNotice">نسخه آزمایشی فروشگاه · قیمت‌ها فعلاً نمونه هستند و قبل از شروع فروش واقعی بازبینی می‌شوند.</div>
 <section class="hero"><div class="heroCard"><div class="heroCopy"><span class="eyebrow">لحظه‌ای برای یک طعم دوست‌داشتنی</span><h2>فقط تصور کن…<br><em>یک گاز از شیرینیِ دلخواهت</em></h2><p>عطر شیرینی، بافت لطیف و طعمی که دلت می‌خواهد کمی بیشتر کنار چایت بماند. انتخاب کن؛ بقیه‌اش را با عشق آماده می‌کنیم.</p><div class="heroActions"><button class="primary" onclick="document.getElementById('productsTitle').scrollIntoView({behavior:'smooth'})">هوس‌برانگیزها رو ببین</button><span class="heroHint">🍪 از شیرینی‌های سنتی تا کیک‌های مناسبتی</span></div></div><div class="heroVisual"><div class="heroPlaceholder" role="img" aria-label="تصاویر واقعی محصولات به‌زودی اضافه می‌شوند">🧁</div><div class="imageNote">یه دونه دیگه هم…</div></div><div class="heroGlow"></div></div><div class="sensoryLine"><span>☕ کنار چای عصرونه</span><i></i><span>🎁 برای هدیه و دورهمی</span><i></i><span>🤍 برای وقت‌هایی که شیرینی می‌چسبه</span></div></section>
@@ -41,6 +41,8 @@
 <section class="trackPanel" id="trackOrderPanel">
   <h3>پیگیری سفارش من 📦</h3>
   <p>کد پیگیری و شماره موبایلی را که هنگام ثبت سفارش وارد کردی بنویس تا آخرین وضعیت سفارش را ببینی.</p>
+  <p><a class="primary" style="display:inline-flex;text-decoration:none;align-items:center;justify-content:center" href="https://t.me/ShirinMarketBot" target="_blank" rel="noopener noreferrer">🔔 فعال‌سازی اعلان تلگرام</a></p>
+  <p style="font-size:12px">در ربات، «شروع» را بزن و شماره موبایلت را با دکمه اشتراک‌گذاری شماره ارسال کن. فقط شماره ثبت‌شده در سفارش را بفرست.</p>
   <form class="trackForm" onsubmit="trackOrder(event)">
     <div class="field"><label for="trackOrderNumber">کد سفارش</label><input id="trackOrderNumber" inputmode="numeric" maxlength="18" placeholder="مثلاً ۱۲۳۴۵" required></div>
     <div class="field"><label for="trackPhone">شماره موبایل ثبت‌شده</label><input id="trackPhone" inputmode="tel" maxlength="20" placeholder="09xxxxxxxxx" required></div>
