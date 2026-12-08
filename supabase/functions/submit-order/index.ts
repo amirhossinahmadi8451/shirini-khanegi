@@ -61,6 +61,8 @@ Deno.serve(async (req: Request) => {
       ? body.fulfillment
       : "pickup";
     const requestedDate = body?.requested_date ? String(body.requested_date) : null;
+    const paymentMethod = ["card_transfer", "cash_on_delivery"].includes(body?.payment_method) ? body.payment_method : "cash_on_delivery";
+    const paymentReference = body?.payment_reference ? String(body.payment_reference).trim().slice(0, 100) || null : null;
     const cleanAttribution = (value: unknown, max: number) => value == null ? null : String(value).trim().replace(/[<>\\"]/g, "").slice(0, max) || null;
     const marketingSource = cleanAttribution(body?.marketing_source, 80);
     const marketingMedium = cleanAttribution(body?.marketing_medium, 80);
@@ -86,7 +88,7 @@ Deno.serve(async (req: Request) => {
     }
 
     const { data: settings, error: settingsError } = await admin
-      .from("store_settings").select("accepts_orders, minimum_order_amount").eq("id", true).single();
+      .from("store_settings").select("accepts_orders, minimum_order_amount, payment_test_mode").eq("id", true).single();
     if (settingsError) throw settingsError;
     if (!settings.accepts_orders) return json({ error: "ثبت سفارش در حال حاضر غیرفعال است." }, 409);
 
@@ -152,7 +154,11 @@ Deno.serve(async (req: Request) => {
       delivery_address: address,
       requested_date: requestedDate,
       customer_note: note,
-      status: requiresQuote ? "pending_review" : "pending_review",
+      payment_method: paymentMethod,
+      payment_reference: paymentReference,
+      payment_status: paymentMethod === "card_transfer" && settings.payment_test_mode === false && paymentReference ? "pending" : "unpaid",
+      payment_test_mode: settings.payment_test_mode !== false,
+      status: "pending_review",
       subtotal,
       total_amount: subtotal,
       requires_manual_quote: requiresQuote,
