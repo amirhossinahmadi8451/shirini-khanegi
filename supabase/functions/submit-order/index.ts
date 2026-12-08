@@ -107,7 +107,7 @@ Deno.serve(async (req: Request) => {
       if (!product || item.quantity < Number(product.minimum_quantity) || (product.pricing_mode === "per_kg" && Math.abs(item.quantity * 2 - Math.round(item.quantity * 2)) > 0.000001) || (product.pricing_mode !== "per_kg" && !Number.isInteger(item.quantity))) {
         throw new Error("حداقل مقدار سفارش یکی از محصولات رعایت نشده است.");
       }
-      const quote = Boolean(product.requires_quote) || product.price === null;
+      const quote = Boolean(product.requires_quote) || product.price === null || product.pricing_mode === "quote";
       if (quote) requiresQuote = true;
       const unitPrice = quote ? null : Number(product.price);
       const lineTotal = quote ? null : Number((unitPrice! * item.quantity).toFixed(2));
