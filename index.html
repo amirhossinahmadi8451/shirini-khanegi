@@ -62,7 +62,8 @@ let products=[], categories=[], cart={}, activeCategory='all', settings={};
 const money = n => new Intl.NumberFormat('fa-IR').format(Math.round(Number(n)||0))+' تومان';
 function toast(s){const t=document.getElementById('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',2800)}
 let lastOrderNumber=null,lastCustomerPhone='';
-async function copyOrderCode(){const code=String(lastOrderNumber||"");if(!code)return;const text="کد پیگیری سفارش: "+code;try{await navigator.clipboard.writeText(text);toast("کد پیگیری کپی شد");}catch(e){const field=document.createElement("textarea");field.value=code;field.style.position="fixed";field.style.opacity="0";document.body.appendChild(field);field.select();const copied=document.execCommand("copy");field.remove();toast(copied?"کد پیگیری کپی شد":"کپی خودکار ممکن نشد؛ کد را یادداشت کنید.");}}\nfunction showOrderSuccess(data){
+async function copyOrderCode(){const code=String(lastOrderNumber||"");if(!code)return;const text="کد پیگیری سفارش: "+code;try{await navigator.clipboard.writeText(text);toast("کد پیگیری کپی شد");}catch(e){const field=document.createElement("textarea");field.value=code;field.style.position="fixed";field.style.opacity="0";document.body.appendChild(field);field.select();const copied=document.execCommand("copy");field.remove();toast(copied?"کد پیگیری کپی شد":"کپی خودکار ممکن نشد؛ کد را یادداشت کنید.");}}
+function showOrderSuccess(data){
  lastOrderNumber=data.order_number;lastCustomerPhone=document.getElementById('customerPhone').value.trim();
  document.getElementById('successMessage').textContent=data.message||'درخواست سفارش شما با موفقیت ثبت شد.';
  document.getElementById('successOrderCode').textContent=new Intl.NumberFormat('fa-IR').format(data.order_number);
