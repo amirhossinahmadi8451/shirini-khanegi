@@ -164,7 +164,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeProductImage()}
 function focusLinkedProduct(){
  const requested=new URLSearchParams(location.search).get('product');
  if(!requested)return;
- const clean=value=>String(value||'').trim().replace(/\\s+/g,' ');
+ const clean=value=>String(value||'').trim().replace(/\s+/g,' ');
  const wanted=clean(requested);
  const product=products.find(p=>clean(p.name)===wanted);
  if(!product)return;
