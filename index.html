@@ -199,34 +199,40 @@ function normalizeProductName(value){
 }
 function focusLinkedProduct(){
  const params=new URLSearchParams(location.search);
- const requested=params.get('product');
- if(!requested)return;
+ const requested=params.get('product')||params.get('product_name')||'';
+ const requestedId=params.get('product_id')||'';
+ if(!requested&&!requestedId)return;
  const wanted=normalizeProductName(requested);
- if(!wanted)return;
- const product=products.find(p=>normalizeProductName(p.name)===wanted)
-  || products.find(p=>normalizeProductName(p.name).includes(wanted)||wanted.includes(normalizeProductName(p.name)));
+ const compact=s=>normalizeProductName(s).replace(/[\\s‌]+/g,'');
+ let product=null;
+ if(requestedId)product=products.find(p=>String(p.id)===requestedId);
+ if(!product&&wanted){
+  product=products.find(p=>normalizeProductName(p.name)===wanted)
+   ||products.find(p=>compact(p.name)===compact(requested))
+   ||products.find(p=>normalizeProductName(p.name).includes(wanted)||wanted.includes(normalizeProductName(p.name)))
+   ||products.find(p=>compact(p.name).includes(compact(requested))||compact(requested).includes(compact(p.name)));
+ }
  if(!product){
-  console.warn('Deep-linked product was not found:',requested,products.map(p=>p.name));
+  console.warn('Deep-linked product was not found:',requested,requestedId,products.map(p=>({id:p.id,name:p.name})));
   return;
  }
- // Show the selected product even if a prior filter was active.
  activeCategory='all';
  const search=document.getElementById('search');
  if(search)search.value='';
  renderProducts();
- const card=document.getElementById('product-'+product.id);
- if(!card)return;
- document.querySelectorAll('.linked-product').forEach(el=>el.classList.remove('linked-product'));
- card.classList.add('linked-product');
  const scrollToCard=()=>{
-  const current=document.getElementById('product-'+product.id);
-  if(!current)return;
-  const top=current.getBoundingClientRect().top+window.pageYOffset;
-  const sticky=document.querySelector('.top');
-  const offset=(sticky?.getBoundingClientRect().height||70)+18;
-  window.scrollTo({top:Math.max(0,top-offset),behavior:'smooth'});
+  const card=document.getElementById('product-'+product.id);
+  if(!card)return false;
+  document.querySelectorAll('.linked-product').forEach(el=>el.classList.remove('linked-product'));
+  card.classList.add('linked-product');
+  const topbar=document.querySelector('.top');
+  const offset=(topbar?.getBoundingClientRect().height||70)+24;
+  const top=card.getBoundingClientRect().top+window.pageYOffset-offset;
+  window.scrollTo({top:Math.max(0,top),behavior:'smooth'});
+  return true;
  };
- requestAnimationFrame(()=>setTimeout(scrollToCard,180));
+ // Retry after layout and image/card rendering, including slower mobile connections.
+ [120,450,1000,1800].forEach(delay=>setTimeout(scrollToCard,delay));
 }
 function quantityStep(p){return p?.pricing_mode==='per_kg'?0.5:1}
 function addToCart(id){const p=products.find(x=>x.id===id);if(!p)return;cart[id]=Number(((cart[id]||0)===0?Number(p.minimum_quantity||1):(cart[id]+quantityStep(p))).toFixed(3));updateCart();toast('به سبد سفارش اضافه شد')}
