@@ -15,6 +15,7 @@
 <div class="addrow"><div class="field"><label for="pick">نام ماده</label><select id="pick"></select></div><div class="field"><label for="grams">مقدار مصرف (گرم)</label><input id="grams" type="number" min="1" step="1" placeholder="مثلاً ۲۵۰"></div><button class="btn" id="add">＋ افزودن</button></div>
 <div class="hint" style="font-size:12px;margin-top:8px">قیمت‌ها به‌ازای هر کیلوگرم هستند. هر ماده را هر چند بار لازم داری می‌توانی اضافه کنی.</div>
 <div class="list" id="list"><div class="empty">هنوز ماده‌ای انتخاب نکردی.</div></div>
+<div style="border-top:1px solid #29435f;margin-top:14px;padding-top:12px"><h3 style="margin:0 0 8px">دستورهای ذخیره‌شده</h3><div class="recipebar"><input id="recipeName" maxlength="60" placeholder="مثلاً دستور شیرینی نخودی"><button class="btn" id="saveRecipe">ذخیره دستور</button></div><div class="small" style="margin-top:6px">دستورها روی همین دستگاه ذخیره می‌شوند.</div><div id="recipes" style="margin-top:8px"></div></div>
 </section>
 <section class="card">
 <h3 style="margin:0 0 12px">۲. هزینه‌های دیگر و سود</h3>
@@ -54,5 +55,5 @@ function calc(){const raw=selected.reduce((s,x)=>s+prices[x.index][1]*x.grams/10
 function clear(){selected=[];$('pack').value=0;$('other').value=0;$('rate').value=30;$('yield').value=1;$('msg').textContent='محاسبه پاک شد.';renderList();calc()}
 $('add').addEventListener('click',add);$('saveRecipe').addEventListener('click',saveRecipe);$('recipeName').addEventListener('keydown',e=>{if(e.key==='Enter')saveRecipe()});$('grams').addEventListener('keydown',e=>{if(e.key==='Enter')add()});['pack','other','rate','yield'].forEach(id=>$(id).addEventListener('input',calc));$('clear').addEventListener('click',clear);
 $('copy').addEventListener('click',async()=>{const d=calc(),lines=['محاسبه شیرین‌مارکت',...selected.map(x=>prices[x.index][0]+'؛ '+fmt(x.grams)+' گرم'), 'هزینه مواد: '+fmt(d.raw)+' تومان','هزینه‌های جانبی: '+fmt(val('pack')+val('other'))+' تومان','جمع هزینه: '+fmt(d.total)+' تومان','سود ('+fmt(d.rate)+'٪): '+fmt(d.profit)+' تومان','قیمت فروش کل: '+fmt(d.sale)+' تومان','تعداد خروجی: '+fmt(d.count),'قیمت هر واحد: '+fmt(d.sale/d.count)+' تومان'].join('\n');try{await navigator.clipboard.writeText(lines);$('msg').textContent='نتیجه کپی شد.'}catch(e){$('msg').textContent=lines}});
-renderSelect();renderPrices();renderList();calc();
+renderSelect();renderPrices();renderList();renderRecipes();calc();
 </script></body></html>
