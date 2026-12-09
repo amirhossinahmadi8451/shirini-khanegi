@@ -2,7 +2,33 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#071b2e"><title>شیرینی خانگی | تازه و با عشق</title>
+<meta name="theme-color" content="#071b2e">
+<meta name="description" content="شیرین‌مارکت؛ سفارش آنلاین شیرینی خانگی تازه، شیرینی نخودی، برنجی، قطاب، شیرینی مخلوط، کاپ‌کیک و کیک تولد در بشرویه. مشاهده محصولات و ثبت سفارش آسان.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://amirhossinahmadi8451.github.io/shirini-khanegi/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fa_IR">
+<meta property="og:site_name" content="شیرین‌مارکت">
+<meta property="og:title" content="شیرین‌مارکت | سفارش شیرینی خانگی">
+<meta property="og:description" content="شیرینی‌های خانگی تازه با امکان مشاهده محصولات و ثبت سفارش آنلاین در بشرویه.">
+<meta property="og:url" content="https://amirhossinahmadi8451.github.io/shirini-khanegi/">
+<meta name="twitter:card" content="summary">
+<title>شیرین‌مارکت | سفارش آنلاین شیرینی خانگی در بشرویه</title>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "OnlineStore",
+  "name": "شیرین‌مارکت",
+  "alternateName": "شیرینی خانگی",
+  "url": "https://amirhossinahmadi8451.github.io/shirini-khanegi/",
+  "description": "فروشگاه آنلاین شیرینی خانگی و کیک در بشرویه؛ مشاهده محصولات و ثبت سفارش.",
+  "inLanguage": "fa-IR",
+  "areaServed": {
+    "@type": "City",
+    "name": "بشرویه"
+  }
+}
+</script>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
 :root{--ink:#102a43;--muted:#60788d;--cream:#f3f8fc;--paper:#fff;--rose:#168fbd;--rose2:#e1f5fc;--line:#dce8f0;--green:#167b68;--shadow:0 12px 36px #09243a12;--lav:#e5f4fb;--peach:#edf6fb}
@@ -161,18 +187,46 @@ function closeProductImage(){
 }
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeProductImage()});
 
+function normalizeProductName(value){
+ return String(value||'')
+  .normalize('NFKC')
+  .replace(/[يى]/g,'ی')
+  .replace(/ك/g,'ک')
+  .replace(/[\u200c\u200f\u200e]/g,' ')
+  .replace(/\s+/g,' ')
+  .trim()
+  .replace(/^شیرینی\s+/,'');
+}
 function focusLinkedProduct(){
- const requested=new URLSearchParams(location.search).get('product');
+ const params=new URLSearchParams(location.search);
+ const requested=params.get('product');
  if(!requested)return;
- const clean=value=>String(value||'').trim().replace(/\s+/g,' ');
- const wanted=clean(requested);
- const product=products.find(p=>clean(p.name)===wanted);
- if(!product)return;
+ const wanted=normalizeProductName(requested);
+ if(!wanted)return;
+ const product=products.find(p=>normalizeProductName(p.name)===wanted)
+  || products.find(p=>normalizeProductName(p.name).includes(wanted)||wanted.includes(normalizeProductName(p.name)));
+ if(!product){
+  console.warn('Deep-linked product was not found:',requested,products.map(p=>p.name));
+  return;
+ }
+ // Show the selected product even if a prior filter was active.
+ activeCategory='all';
+ const search=document.getElementById('search');
+ if(search)search.value='';
+ renderProducts();
  const card=document.getElementById('product-'+product.id);
  if(!card)return;
  document.querySelectorAll('.linked-product').forEach(el=>el.classList.remove('linked-product'));
  card.classList.add('linked-product');
- setTimeout(()=>card.scrollIntoView({behavior:'smooth',block:'center'}),250);
+ const scrollToCard=()=>{
+  const current=document.getElementById('product-'+product.id);
+  if(!current)return;
+  const top=current.getBoundingClientRect().top+window.pageYOffset;
+  const sticky=document.querySelector('.top');
+  const offset=(sticky?.getBoundingClientRect().height||70)+18;
+  window.scrollTo({top:Math.max(0,top-offset),behavior:'smooth'});
+ };
+ requestAnimationFrame(()=>setTimeout(scrollToCard,180));
 }
 function quantityStep(p){return p?.pricing_mode==='per_kg'?0.5:1}
 function addToCart(id){const p=products.find(x=>x.id===id);if(!p)return;cart[id]=Number(((cart[id]||0)===0?Number(p.minimum_quantity||1):(cart[id]+quantityStep(p))).toFixed(3));updateCart();toast('به سبد سفارش اضافه شد')}
