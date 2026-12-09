@@ -203,7 +203,7 @@ function focusLinkedProduct(){
  const requestedId=params.get('product_id')||'';
  if(!requested&&!requestedId)return;
  const wanted=normalizeProductName(requested);
- const compact=s=>normalizeProductName(s).replace(/[\\s‌]+/g,'');
+ const compact=s=>normalizeProductName(s).replace(/[\s‌]+/g,'');
  let product=null;
  if(requestedId)product=products.find(p=>String(p.id)===requestedId);
  if(!product&&wanted){
