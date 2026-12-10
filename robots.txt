@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+
+Sitemap: https://amirhossinahmadi8451.github.io/shirini-khanegi/sitemap.xml
